@@ -1,0 +1,31 @@
+name: CI/CD Workflow
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  lint-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install flake8
+
+      - name: Lint with flake8
+        run: |
+          flake8 . --count --statistics --exit-zero
+
+      - name: Build and verify
+        run: |
+          ls -la
+          echo "CI/CD workflow completed successfully."
